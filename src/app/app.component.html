@@ -1,0 +1,29 @@
+<header class="hero">
+  <h1>{{ title }}</h1>
+  <p>Consumo de una API publica usando Angular, HttpClient, servicios y directivas.</p>
+</header>
+
+<main class="container">
+  <section class="info-card">
+    
+  </section>
+
+  <section class="info-card">
+    <h2>API seleccionada</h2>
+    <p>
+      
+    <button type="button" (click)="loadPokemons()">Recargar datos</button>
+  </section>
+
+  <p class="loading" *ngIf="loading">Cargando informacion desde la API...</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <section class="grid" *ngIf="!loading && !errorMessage">
+    <article class="pokemon-card" *ngFor="let pokemon of pokemons">
+      <span class="number">#{{ pokemon.id }}</span>
+      <img [src]="pokemon.image" [alt]="pokemon.name" loading="lazy">
+      <h3>{{ pokemon.name }}</h3>
+      <p><strong>Tipo:</strong> {{ pokemon.types }}</p>
+    </article>
+  </section>
+</main>
